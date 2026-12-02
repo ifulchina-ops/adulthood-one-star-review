@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0/ifulchina-ops/adulthood-one-star-review/rank.svg)](https://make.fun/bounty/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0)
 [![reward](https://make.fun/badge/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0/ifulchina-ops/adulthood-one-star-review/reward.svg)](https://make.fun/bounty/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0)
 
-A one-sentence product review of being an adult: freedom was promised, but the main feature turned out to be defrosting chicken in time and paying rent on time. The program writes the review as a single line to `/output/entry.txt`.
+A one-sentence product review of being an adult: one star — adulthood is googling "is this normal" at 2 a.m. and deciding it's probably fine. The program writes the review as a single line to `/output/entry.txt`.
 
 ## Run it
 
