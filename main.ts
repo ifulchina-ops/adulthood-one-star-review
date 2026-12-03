@@ -13,13 +13,26 @@
 const review =
   "One star: adulthood is googling 'is this normal' at 2 a.m. and deciding it's probably fine.";
 
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
+
+// Edge-whitespace guard: the judged line must ship exactly as written,
+// so reject any accidental padding or embedded newline before writing.
+const line = review.trim();
+if (line !== review || line.includes("\n") || line.length === 0) {
+  throw new Error("review must be a single unpadded line");
+}
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 
 const outPath = join(outputDir, "entry.txt");
 // Write the exact single line, no trailing newline, world-readable for the grader.
-writeFileSync(outPath, review, { encoding: "utf8", mode: 0o644 });
+writeFileSync(outPath, line, { encoding: "utf8", mode: 0o644 });
 chmodSync(outPath, 0o644);
+
+// Read-back verification: confirm the bytes on disk match the judged line.
+const written = readFileSync(outPath, "utf8");
+if (written !== line) {
+  throw new Error("read-back mismatch: entry.txt does not match the review line");
+}
